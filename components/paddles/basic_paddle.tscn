@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://s7enbp56f256"]
+
+[ext_resource type="Script" uid="uid://bljfuch3mb7d6" path="res://scripts/components/paddles/basic_paddle.gd" id="1_uxuxq"]
+[ext_resource type="Texture2D" uid="uid://d2on48uigj7p" path="res://assets/textures/paddles/basic_paddle.png" id="2_3vvgv"]
+[ext_resource type="PackedScene" uid="uid://c7le8ufylt0m" path="res://GameOver.tscn" id="3_r2tag"]
+[ext_resource type="Script" uid="uid://dcfujt5po2n36" path="res://game_over.gd" id="4_3r2y0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbbjr"]
+size = Vector2(128, 384)
+
+[node name="BasicPaddle" type="CharacterBody2D" groups=["paddles"]]
+collision_mask = 68
+motion_mode = 1
+script = ExtResource("1_uxuxq")
+texture = ExtResource("2_3vvgv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bbbjr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("2_3vvgv")
+
+[node name="Control" parent="Sprite2D" instance=ExtResource("3_r2tag")]
+script = ExtResource("4_3r2y0")

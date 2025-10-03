@@ -1,0 +1,12 @@
+# Godot 4+ specific 
+.godot/ 
+export_presets.cfg 
+ECHO is on.
+# Godot imports 
+*.import/ 
+ECHO is on.
+# Build artifacts 
+build/ 
+bin/ 
+*.exe 
+*.pck 
